@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Reservation Requests — Personal Chef{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="section-title">Reservation Requests</h2>
+  {% for r in reservations %}
+    <div class="card card-pc p-3 mb-3">
+      <div class="d-flex justify-content-between flex-wrap">
+        <div>
+          <h5>{{ r.customer.get_full_name|default:r.customer.username }} — {{ r.get_event_type_display }}</h5>
+          <p class="mb-1"><i class="bi bi-calendar-event"></i> {{ r.event_date }} &nbsp; <i class="bi bi-people"></i> {{ r.number_of_people }} people</p>
+          <p class="mb-1 text-muted">Allergies: {{ r.allergies|default:"None specified" }}</p>
+          <p class="mb-1 text-muted">Nutrition goals: {{ r.nutritious_goals|default:"None specified" }}</p>
+          {% if r.special_requests %}<p class="mb-1 text-muted">Notes: {{ r.special_requests }}</p>{% endif %}
+        </div>
+        <div class="text-end">
+          <span class="badge bg-secondary mb-2">{{ r.get_status_display }}</span><br>
+          <a href="{% url 'messaging:conversation' r.customer.id %}" class="btn btn-sm btn-outline-pc">Message</a>
+          {% if r.status == 'pending' %}
+            <a href="{% url 'reservations:update_status' r.id 'confirmed' %}" class="btn btn-sm btn-pc-primary">Confirm</a>
+            <a href="{% url 'reservations:update_status' r.id 'declined' %}" class="btn btn-sm btn-outline-danger">Decline</a>
+          {% elif r.status == 'confirmed' %}
+            <a href="{% url 'reservations:update_status' r.id 'completed' %}" class="btn btn-sm btn-outline-pc">Mark Completed</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-muted">No reservation requests yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

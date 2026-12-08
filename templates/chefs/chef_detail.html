@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}{{ chef.get_full_name|default:chef.username }} — Personal Chef{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card card-pc p-3 text-center">
+        {% if chef.chef_profile.profile_photo %}
+          <img src="{{ chef.chef_profile.profile_photo.url }}" class="rounded-circle mx-auto mb-3" style="width:150px;height:150px;object-fit:cover;">
+        {% else %}
+          <i class="bi bi-person-badge d-block mb-3" style="font-size:5rem;color:#b5502f;"></i>
+        {% endif %}
+        <h4>{{ chef.get_full_name|default:chef.username }}</h4>
+        <p class="text-muted">{{ chef.chef_profile.location }}</p>
+        {% if avg_rating %}
+          <span class="star-rating fs-4">{% for i in "12345" %}{% if forloop.counter <= avg_rating %}★{% else %}☆{% endif %}{% endfor %}</span>
+          <p class="text-muted">{{ avg_rating|floatformat:1 }} ({{ reviews.count }} review{{ reviews.count|pluralize }})</p>
+        {% else %}
+          <p class="text-muted">No reviews yet</p>
+        {% endif %}
+        <p>{{ chef.chef_profile.bio }}</p>
+        <p><strong>{{ chef.chef_profile.years_of_experience }}</strong> years of experience</p>
+        <p><strong>${{ chef.chef_profile.hourly_rate }}</strong> / hour</p>
+
+        {% if user.is_authenticated and user.is_customer %}
+          <a href="{% url 'reservations:create_reservation' chef.id %}" class="btn btn-pc-primary w-100 mb-2">Reserve This Chef</a>
+          <a href="{% url 'messaging:conversation' chef.id %}" class="btn btn-outline-pc w-100">Message Chef</a>
+        {% elif not user.is_authenticated %}
+          <a href="{% url 'accounts:login' %}" class="btn btn-pc-primary w-100">Log In to Book</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="col-md-8">
+      <h4 class="section-title">Menu</h4>
+      <div class="row g-3 mb-4">
+        {% for dish in dishes %}
+          <div class="col-md-6">
+            <div class="card card-pc h-100">
+              <div class="card-body">
+                <h6>{{ dish.name }}</h6>
+                <p class="text-muted small">{{ dish.description|truncatewords:15 }}</p>
+                <p class="fw-bold mb-1">${{ dish.price }}</p>
+                <a href="{% url 'chefs:dish_detail' dish.id %}" class="btn btn-sm btn-outline-pc">View</a>
+              </div>
+            </div>
+          </div>
+        {% empty %}
+          <p class="text-muted">This chef hasn't added any dishes yet.</p>
+        {% endfor %}
+      </div>
+
+      <h4 class="section-title">Upcoming Availability</h4>
+      {% if upcoming %}
+        <div class="mb-4">
+          {% for a in upcoming %}
+            <span class="badge bg-success mb-1 me-1 p-2">{{ a.date }}</span>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-muted mb-4">No upcoming availability posted.</p>
+      {% endif %}
+
+      <h4 class="section-title">Reviews</h4>
+      {% if user.is_authenticated and user.is_customer %}
+        <a href="{% url 'reviews:add_review' chef.id %}" class="btn btn-sm btn-outline-pc mb-3">Leave a Review</a>
+      {% endif %}
+      {% for review in reviews %}
+        <div class="card card-pc p-3 mb-2">
+          <div class="d-flex justify-content-between">
+            <strong>{{ review.customer.get_full_name|default:review.customer.username }}</strong>
+            <span class="star-rating">{% for i in "12345" %}{% if forloop.counter <= review.rating %}★{% else %}☆{% endif %}{% endfor %}</span>
+          </div>
+          <p class="mb-1">{{ review.comment }}</p>
+          <small class="text-muted">{{ review.created_at|date:"M d, Y" }}</small>
+        </div>
+      {% empty %}
+        <p class="text-muted">No reviews yet. Be the first to review this chef!</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

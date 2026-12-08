@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up — Personal Chef{% endblock %}
+{% block content %}
+<div class="container">
+  <h2 class="section-title text-center mt-4">Join Personal Chef</h2>
+  <div class="row justify-content-center g-4 mt-2">
+    <div class="col-md-4">
+      <div class="card card-pc p-4 text-center h-100">
+        <i class="bi bi-person-fill" style="font-size:3rem;color:#b5502f;"></i>
+        <h4 class="mt-3">I'm a Customer</h4>
+        <p class="text-muted">Book private chefs, browse dishes, and leave reviews.</p>
+        <a href="{% url 'accounts:signup_customer' %}" class="btn btn-pc-primary mt-auto">Sign Up as Customer</a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card card-pc p-4 text-center h-100">
+        <i class="bi bi-egg-fried" style="font-size:3rem;color:#b5502f;"></i>
+        <h4 class="mt-3">I'm a Chef</h4>
+        <p class="text-muted">Showcase your dishes, manage your calendar, and get booked.</p>
+        <a href="{% url 'accounts:signup_chef' %}" class="btn btn-pc-primary mt-auto">Sign Up as Chef</a>
+      </div>
+    </div>
+  </div>
+  <p class="text-center mt-4">Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
+</div>
+{% endblock %}

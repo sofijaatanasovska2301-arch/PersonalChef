@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}My Reservations — Personal Chef{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="section-title">My Reservations</h2>
+  {% for r in reservations %}
+    <div class="card card-pc p-3 mb-3">
+      <div class="d-flex justify-content-between flex-wrap">
+        <div>
+          <h5>Chef {{ r.chef.get_full_name|default:r.chef.username }} — {{ r.get_event_type_display }}</h5>
+          <p class="mb-1"><i class="bi bi-calendar-event"></i> {{ r.event_date }} &nbsp; <i class="bi bi-people"></i> {{ r.number_of_people }} people</p>
+          <p class="mb-1 text-muted">Allergies: {{ r.allergies|default:"None specified" }}</p>
+          <p class="mb-1 text-muted">Nutrition goals: {{ r.nutritious_goals|default:"None specified" }}</p>
+        </div>
+        <div class="text-end">
+          <span class="badge bg-secondary mb-2">{{ r.get_status_display }}</span><br>
+          <a href="{% url 'reservations:reservation_detail' r.id %}" class="btn btn-sm btn-outline-pc">Details</a>
+          <a href="{% url 'messaging:conversation' r.chef.id %}" class="btn btn-sm btn-outline-pc">Message</a>
+          {% if r.status == 'pending' or r.status == 'confirmed' %}
+            <form method="post" action="{% url 'reservations:cancel_reservation' r.id %}" class="d-inline">
+              {% csrf_token %}
+              <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Cancel this reservation?')">Cancel</button>
+            </form>
+          {% endif %}
+          {% if r.status == 'completed' %}
+            <a href="{% url 'reviews:add_review_for_reservation' r.chef.id r.id %}" class="btn btn-sm btn-pc-primary">Leave Review</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-muted">You haven't made any reservations yet. <a href="{% url 'chefs:chef_list' %}">Find a chef</a>.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}Personal Chef — Private Chefs, Delivered to Your Table{% endblock %}
+{% block content %}
+
+<div class="hero-section text-center mb-5">
+  <div class="container">
+    <h1 class="display-4">Find Your Perfect Personal Chef</h1>
+    <p class="lead">Browse cuisines, discover dishes, and book a private chef for any occasion.</p>
+    <form action="{% url 'chefs:dish_search' %}" method="get" class="d-flex justify-content-center mt-4">
+      <input type="text" name="q" class="form-control w-50 me-2" placeholder="Search dishes or cuisines...">
+      <button class="btn btn-pc-primary" type="submit"><i class="bi bi-search"></i> Search</button>
+    </form>
+    <div class="mt-4">
+      <a href="{% url 'chefs:chef_list' %}" class="btn btn-outline-light me-2">Browse Chefs</a>
+      {% if not user.is_authenticated %}
+        <a href="{% url 'accounts:choose_signup' %}" class="btn btn-light">Get Started</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  {% if cuisines %}
+  <h2 class="section-title">Popular Cuisines</h2>
+  <div class="mb-5">
+    {% for cuisine in cuisines %}
+      <a href="{% url 'chefs:dish_search' %}?cuisine={{ cuisine.id }}" class="badge badge-cuisine text-decoration-none p-2 fs-6">{{ cuisine.name }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <h2 class="section-title">Top Rated Chefs</h2>
+  <div class="row g-4 mb-5">
+    {% for chef in featured_chefs %}
+      <div class="col-md-4">
+        <div class="card card-pc h-100">
+          {% if chef.chef_profile.profile_photo %}
+            <img src="{{ chef.chef_profile.profile_photo.url }}" class="card-img-top-pc">
+          {% else %}
+            <div class="card-img-top-pc d-flex align-items-center justify-content-center">
+              <i class="bi bi-person-badge" style="font-size:3rem;color:#b5502f;"></i>
+            </div>
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ chef.get_full_name|default:chef.username }}</h5>
+            <p class="text-muted mb-1">{{ chef.chef_profile.location }}</p>
+            {% if chef.avg_rating %}
+              <span class="star-rating">{% for i in "12345" %}{% if forloop.counter <= chef.avg_rating %}★{% else %}☆{% endif %}{% endfor %}</span>
+              <small class="text-muted">({{ chef.avg_rating|floatformat:1 }})</small>
+            {% else %}
+              <small class="text-muted">No reviews yet</small>
+            {% endif %}
+            <div class="mt-3">
+              <a href="{% url 'chefs:chef_detail' chef.id %}" class="btn btn-outline-pc btn-sm">View Profile</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-muted">No chefs have joined yet — be the first!</p>
+    {% endfor %}
+  </div>
+
+  <h2 class="section-title">Recently Added Dishes</h2>
+  <div class="row g-4">
+    {% for dish in featured_dishes %}
+      <div class="col-md-4">
+        <div class="card card-pc h-100">
+          {% if dish.photo %}
+            <img src="{{ dish.photo.url }}" class="card-img-top-pc">
+          {% else %}
+            <div class="card-img-top-pc d-flex align-items-center justify-content-center">
+              <i class="bi bi-egg-fried" style="font-size:3rem;color:#b5502f;"></i>
+            </div>
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ dish.name }}</h5>
+            <p class="text-muted mb-1">by {{ dish.chef.get_full_name|default:dish.chef.username }}</p>
+            <p class="fw-bold">${{ dish.price }}</p>
+            <a href="{% url 'chefs:dish_detail' dish.id %}" class="btn btn-outline-pc btn-sm">View Dish</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-muted">No dishes yet.</p>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}

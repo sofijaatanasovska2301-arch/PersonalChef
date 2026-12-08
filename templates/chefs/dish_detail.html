@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}{{ dish.name }} — Personal Chef{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-6">
+      {% if dish.photo %}
+        <img src="{{ dish.photo.url }}" class="img-fluid rounded shadow-sm">
+      {% else %}
+        <div class="card-img-top-pc d-flex align-items-center justify-content-center" style="height:320px;">
+          <i class="bi bi-egg-fried" style="font-size:5rem;color:#b5502f;"></i>
+        </div>
+      {% endif %}
+    </div>
+    <div class="col-md-6">
+      <h2 class="section-title">{{ dish.name }}</h2>
+      <p class="fw-bold fs-4">${{ dish.price }}</p>
+      <div class="mb-3">
+        {% for c in dish.cuisines.all %}<span class="badge badge-cuisine">{{ c.name }}</span>{% endfor %}
+        {% if dish.is_vegetarian %}<span class="badge bg-success">Vegetarian</span>{% endif %}
+        {% if dish.is_vegan %}<span class="badge bg-success">Vegan</span>{% endif %}
+        {% if dish.is_gluten_free %}<span class="badge bg-info text-dark">Gluten-Free</span>{% endif %}
+      </div>
+      <p>{{ dish.description }}</p>
+      <p class="text-muted">Prepared by
+        <a href="{% url 'chefs:chef_detail' dish.chef.id %}">{{ dish.chef.get_full_name|default:dish.chef.username }}</a>
+      </p>
+      <a href="{% url 'chefs:chef_detail' dish.chef.id %}" class="btn btn-pc-primary">View Chef Profile & Book</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

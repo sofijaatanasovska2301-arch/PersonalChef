@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Messages — Personal Chef{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="section-title">Messages</h2>
+  <div class="list-group">
+    {% for c in conversations %}
+      <a href="{% url 'messaging:conversation' c.partner.id %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+        <div>
+          <strong>{{ c.partner.get_full_name|default:c.partner.username }}</strong>
+          {% if c.partner.is_chef %}<span class="badge bg-secondary">Chef</span>{% else %}<span class="badge bg-secondary">Customer</span>{% endif %}
+          <p class="mb-0 text-muted small">{{ c.last_message.content|truncatechars:60 }}</p>
+        </div>
+        <div class="text-end">
+          <small class="text-muted">{{ c.last_message.created_at|date:"M d" }}</small>
+          {% if c.unread %}<span class="badge bg-danger rounded-pill ms-2">{{ c.unread }}</span>{% endif %}
+        </div>
+      </a>
+    {% empty %}
+      <p class="text-muted">No conversations yet. Message a chef from their profile to get started.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

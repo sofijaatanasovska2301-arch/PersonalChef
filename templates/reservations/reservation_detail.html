@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Reservation Details — Personal Chef{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+      <div class="card card-pc p-4">
+        <h2 class="section-title">Reservation Details</h2>
+        <p><strong>Customer:</strong> {{ reservation.customer.get_full_name|default:reservation.customer.username }}</p>
+        <p><strong>Chef:</strong> {{ reservation.chef.get_full_name|default:reservation.chef.username }}</p>
+        <p><strong>Event Date:</strong> {{ reservation.event_date }}</p>
+        <p><strong>Event Type:</strong> {{ reservation.get_event_type_display }}</p>
+        <p><strong>Number of People:</strong> {{ reservation.number_of_people }}</p>
+        <p><strong>Allergies:</strong> {{ reservation.allergies|default:"None specified" }}</p>
+        <p><strong>Nutritious Goals:</strong> {{ reservation.nutritious_goals|default:"None specified" }}</p>
+        <p><strong>Special Requests:</strong> {{ reservation.special_requests|default:"None" }}</p>
+        <p><strong>Status:</strong> <span class="badge bg-secondary">{{ reservation.get_status_display }}</span></p>
+        <a href="{% url 'reservations:my_reservations' %}" class="btn btn-outline-pc mt-2">Back to Reservations</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

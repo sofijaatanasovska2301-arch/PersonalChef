@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up as {{ role }} — Personal Chef{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card card-pc p-4 mt-4">
+        <h2 class="section-title text-center">Sign Up as a {{ role }}</h2>
+        <form method="post">
+          {% csrf_token %}
+          <div class="row">
+            {% for field in form %}
+              <div class="col-md-6 mb-3">
+                <label class="form-label">{{ field.label }}</label>
+                {{ field.errors }}
+                <div>{{ field }}</div>
+                {% if field.help_text %}<small class="text-muted">{{ field.help_text }}</small>{% endif %}
+              </div>
+            {% endfor %}
+          </div>
+          <button type="submit" class="btn btn-pc-primary w-100 mt-2">Create Account</button>
+        </form>
+        <p class="text-center mt-3 mb-0">
+          Already have an account? <a href="{% url 'accounts:login' %}">Log in</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Chef Dashboard — Personal Chef{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center flex-wrap">
+    <h2 class="section-title">Welcome, Chef {{ user.first_name|default:user.username }}</h2>
+    <div>
+      <a href="{% url 'accounts:edit_profile' %}" class="btn btn-outline-pc btn-sm">Edit Profile</a>
+      <a href="{% url 'chefs:chef_detail' user.id %}" class="btn btn-outline-pc btn-sm">View Public Profile</a>
+    </div>
+  </div>
+
+  <div class="row g-4 mt-1">
+    <div class="col-md-3">
+      <div class="card card-pc p-3 text-center">
+        <h3>{{ dishes.count }}</h3>
+        <p class="text-muted mb-0">Dishes on Menu</p>
+        <a href="{% url 'chefs:dish_list_manage' %}" class="btn btn-sm btn-pc-primary mt-2">Manage Menu</a>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card card-pc p-3 text-center">
+        <h3>{{ upcoming.count }}</h3>
+        <p class="text-muted mb-0">Upcoming Available Dates</p>
+        <a href="{% url 'chefs:availability_calendar' %}" class="btn btn-sm btn-pc-primary mt-2">Manage Calendar</a>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card card-pc p-3 text-center">
+        <h3>{{ reservations.count }}</h3>
+        <p class="text-muted mb-0">Recent Reservation Requests</p>
+        <a href="{% url 'reservations:my_reservations' %}" class="btn btn-sm btn-pc-primary mt-2">View All</a>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card card-pc p-3 text-center">
+        <h3>{{ unread_count }}</h3>
+        <p class="text-muted mb-0">Unread Messages</p>
+        <a href="{% url 'messaging:inbox' %}" class="btn btn-sm btn-pc-primary mt-2">Go to Inbox</a>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="section-title mt-5">Recent Reservation Requests</h4>
+  {% if reservations %}
+  <div class="table-responsive">
+    <table class="table table-hover bg-white">
+      <thead><tr><th>Customer</th><th>Date</th><th>Event</th><th>People</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        {% for r in reservations %}
+        <tr>
+          <td>{{ r.customer.get_full_name|default:r.customer.username }}</td>
+          <td>{{ r.event_date }}</td>
+          <td>{{ r.get_event_type_display }}</td>
+          <td>{{ r.number_of_people }}</td>
+          <td><span class="badge bg-secondary">{{ r.get_status_display }}</span></td>
+          <td><a href="{% url 'reservations:reservation_detail' r.id %}" class="btn btn-sm btn-outline-pc">View</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="text-muted">No reservation requests yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

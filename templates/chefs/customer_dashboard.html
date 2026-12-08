@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}My Dashboard — Personal Chef{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center flex-wrap">
+    <h2 class="section-title">Welcome, {{ user.first_name|default:user.username }}</h2>
+    <div>
+      <a href="{% url 'accounts:edit_profile' %}" class="btn btn-outline-pc btn-sm">Edit Profile</a>
+      <a href="{% url 'chefs:chef_list' %}" class="btn btn-pc-primary btn-sm">Find a Chef</a>
+    </div>
+  </div>
+
+  <div class="row g-4 mt-1">
+    <div class="col-md-4">
+      <div class="card card-pc p-3 text-center">
+        <h3>{{ reservations.count }}</h3>
+        <p class="text-muted mb-0">My Reservations</p>
+        <a href="{% url 'reservations:my_reservations' %}" class="btn btn-sm btn-pc-primary mt-2">View All</a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card card-pc p-3 text-center">
+        <h3>{{ unread_count }}</h3>
+        <p class="text-muted mb-0">Unread Messages</p>
+        <a href="{% url 'messaging:inbox' %}" class="btn btn-sm btn-pc-primary mt-2">Go to Inbox</a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card card-pc p-3 text-center">
+        <h3><i class="bi bi-search"></i></h3>
+        <p class="text-muted mb-0">Browse Dishes by Cuisine</p>
+        <a href="{% url 'chefs:dish_search' %}" class="btn btn-sm btn-pc-primary mt-2">Browse</a>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="section-title mt-5">Top Rated Chefs</h4>
+  <div class="row g-4">
+    {% for chef in featured_chefs %}
+      <div class="col-md-4">
+        <div class="card card-pc h-100">
+          <div class="card-body">
+            <h5 class="card-title">{{ chef.get_full_name|default:chef.username }}</h5>
+            {% if chef.avg_rating %}
+              <span class="star-rating">{% for i in "12345" %}{% if forloop.counter <= chef.avg_rating %}★{% else %}☆{% endif %}{% endfor %}</span>
+            {% endif %}
+            <div class="mt-2"><a href="{% url 'chefs:chef_detail' chef.id %}" class="btn btn-outline-pc btn-sm">View Profile</a></div>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-muted">No chefs yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Chat with {{ partner.get_full_name|default:partner.username }} — Personal Chef{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="section-title mb-0">Chat with {{ partner.get_full_name|default:partner.username }}</h4>
+        {% if partner.is_chef %}
+          <a href="{% url 'chefs:chef_detail' partner.id %}" class="btn btn-sm btn-outline-pc">View Chef Profile</a>
+        {% endif %}
+      </div>
+
+      <div class="card card-pc p-3 mb-3" style="height:420px; overflow-y:auto;" id="chatBox">
+        {% for m in thread %}
+          <div class="chat-bubble {% if m.sender == user %}mine{% else %}theirs{% endif %}">
+            {{ m.content }}
+            <div><small class="{% if m.sender == user %}text-white-50{% else %}text-muted{% endif %}">{{ m.created_at|date:"M d, g:i A" }}</small></div>
+          </div>
+        {% empty %}
+          <p class="text-muted">No messages yet. Say hello!</p>
+        {% endfor %}
+      </div>
+
+      <form method="post" class="d-flex gap-2">
+        {% csrf_token %}
+        {{ form.content }}
+        <button type="submit" class="btn btn-pc-primary"><i class="bi bi-send"></i></button>
+      </form>
+    </div>
+  </div>
+</div>
+<script>
+  var chatBox = document.getElementById('chatBox');
+  if (chatBox) { chatBox.scrollTop = chatBox.scrollHeight; }
+</script>
+{% endblock %}

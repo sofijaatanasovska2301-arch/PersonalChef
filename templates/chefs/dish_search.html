@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Browse Dishes — Personal Chef{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="section-title">Browse Dishes</h2>
+
+  <form method="get" class="row g-2 mb-4">
+    <div class="col-md-6">
+      <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search dishes...">
+    </div>
+    <div class="col-md-4">
+      <select name="cuisine" class="form-select">
+        <option value="">All Cuisines</option>
+        {% for c in cuisines %}
+<option value="{{ c.id }}" {% if selected_cuisine == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-pc-primary w-100">Search</button>
+    </div>
+  </form>
+
+  <div class="row g-4">
+    {% for dish in page_obj %}
+      <div class="col-md-4">
+        <div class="card card-pc h-100">
+          {% if dish.photo %}
+            <img src="{{ dish.photo.url }}" class="card-img-top-pc">
+          {% else %}
+            <div class="card-img-top-pc d-flex align-items-center justify-content-center">
+              <i class="bi bi-egg-fried" style="font-size:3rem;color:#b5502f;"></i>
+            </div>
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ dish.name }}</h5>
+            <p class="text-muted mb-1">by {{ dish.chef.get_full_name|default:dish.chef.username }}</p>
+            <div class="mb-2">
+              {% for c in dish.cuisines.all %}<span class="badge badge-cuisine">{{ c.name }}</span>{% endfor %}
+            </div>
+            <p class="fw-bold">${{ dish.price }}</p>
+            <a href="{% url 'chefs:dish_detail' dish.id %}" class="btn btn-outline-pc btn-sm">View Dish</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-muted">No dishes found.</p>
+    {% endfor %}
+  </div>
+
+  {% if page_obj.has_other_pages %}
+  <nav class="mt-4">
+    <ul class="pagination justify-content-center">
+      {% if page_obj.has_previous %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&q={{ q }}&cuisine={{ selected_cuisine }}">Previous</a></li>
+      {% endif %}
+      <li class="page-item disabled"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+      {% if page_obj.has_next %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&q={{ q }}&cuisine={{ selected_cuisine }}">Next</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}

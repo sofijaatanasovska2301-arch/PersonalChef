@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Review {{ chef.get_full_name|default:chef.username }} — Personal Chef{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card card-pc p-4">
+        <h2 class="section-title">Review Chef {{ chef.get_full_name|default:chef.username }}</h2>
+        <form method="post">
+          {% csrf_token %}
+          {% for field in form %}
+            <div class="mb-3">
+              <label class="form-label">{{ field.label }}</label>
+              {{ field.errors }}
+              {{ field }}
+            </div>
+          {% endfor %}
+          <button type="submit" class="btn btn-pc-primary w-100">Submit Review</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
