@@ -1,0 +1,289 @@
+:root {
+  --pc-paprika: #bc4a28;
+  --pc-paprika-dark: #953a1f;
+  --pc-olive: #3f4a2b;
+  --pc-olive-dark: #2c3420;
+  --pc-brass: #b8862e;
+  --pc-parchment: #f3e9d6;
+  --pc-ivory: #fdf8ee;
+  --pc-ink: #2b1d14;
+  --pc-ink-soft: #5a4a3a;
+  --pc-line: #ddc9a3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  color: var(--pc-ink);
+  font-family: 'Inter', -apple-system, sans-serif;
+  background-color: var(--pc-parchment);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(43,29,20,0.05) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+h1, h2, h3, h4, h5, .section-title, .navbar-brand {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+/* ---------- Navbar ---------- */
+
+.navbar-personalchef {
+  background-color: var(--pc-olive) !important;
+  border-bottom: 3px solid var(--pc-brass);
+}
+
+.navbar-personalchef .navbar-brand {
+  font-weight: 600;
+  font-optical-sizing: auto;
+  color: var(--pc-parchment) !important;
+  font-size: 1.7rem;
+  letter-spacing: 0.01em;
+}
+
+.navbar-personalchef .navbar-brand i {
+  color: var(--pc-brass);
+}
+
+.navbar-personalchef .nav-link {
+  color: #e8dfc9 !important;
+  font-weight: 500;
+}
+
+.navbar-personalchef .nav-link:hover {
+  color: var(--pc-brass) !important;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn-pc-primary {
+  background-color: var(--pc-paprika);
+  border-color: var(--pc-paprika);
+  color: #fff;
+  font-weight: 500;
+  border-radius: 0.35rem;
+}
+
+.btn-pc-primary:hover {
+  background-color: var(--pc-paprika-dark);
+  border-color: var(--pc-paprika-dark);
+  color: #fff;
+}
+
+.btn-outline-pc {
+  border-color: var(--pc-paprika);
+  color: var(--pc-paprika);
+  border-radius: 0.35rem;
+  font-weight: 500;
+}
+
+.btn-outline-pc:hover {
+  background-color: var(--pc-paprika);
+  color: #fff;
+}
+
+/* ---------- Hero ---------- */
+
+.hero-section {
+  position: relative;
+  background: linear-gradient(155deg, var(--pc-olive) 0%, var(--pc-olive-dark) 65%);
+  color: var(--pc-parchment);
+  padding: 5.5rem 0 7rem;
+  overflow: hidden;
+}
+
+.hero-section::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 60px;
+  background: var(--pc-parchment);
+  clip-path: polygon(0% 100%, 100% 100%, 100% 40%, 75% 70%, 50% 30%, 25% 65%, 0% 20%);
+}
+
+.hero-section h1 {
+  font-weight: 600;
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+.hero-section .lead {
+  color: #d9cfb4;
+  max-width: 34rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-section .btn-light {
+  background-color: var(--pc-brass);
+  border-color: var(--pc-brass);
+  color: var(--pc-ink);
+  font-weight: 500;
+}
+
+.hero-section .btn-light:hover {
+  background-color: #cf9b3f;
+}
+
+.hero-section .btn-outline-light {
+  border-color: #d9cfb4;
+  color: #f3e9d6;
+}
+
+.hero-section .btn-outline-light:hover {
+  background-color: rgba(255,255,255,0.1);
+}
+
+/* ---------- Cards ---------- */
+
+.card-pc {
+  border: 1px solid var(--pc-line);
+  border-radius: 0.5rem;
+  background-color: var(--pc-ivory);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.card-pc:hover {
+  border-color: var(--pc-paprika);
+  transform: translateY(-2px);
+}
+
+.card-img-top-pc {
+  height: 190px;
+  object-fit: cover;
+  border-radius: 0.5rem 0.5rem 0 0;
+  background-color: #e9dcc0;
+  border-bottom: 1px solid var(--pc-line);
+}
+
+.card-pc .card-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+}
+
+/* ---------- Misc components ---------- */
+
+.badge-cuisine {
+  background-color: transparent;
+  color: var(--pc-olive);
+  border: 1px solid var(--pc-olive);
+  font-weight: 500;
+  margin: 0 0.3rem 0.3rem 0;
+}
+
+a.badge-cuisine:hover {
+  background-color: var(--pc-olive);
+  color: var(--pc-ivory);
+  text-decoration: none;
+}
+
+.star-rating {
+  color: var(--pc-brass);
+  letter-spacing: 2px;
+}
+
+.section-title {
+  color: var(--pc-olive);
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--pc-line);
+  display: inline-block;
+}
+
+/* Cards for stat blocks on dashboards */
+.card-pc.text-center h3 {
+  color: var(--pc-paprika);
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+}
+
+/* ---------- Calendar ---------- */
+
+.calendar-table {
+  background-color: var(--pc-ivory);
+  border: 1px solid var(--pc-line);
+}
+
+.calendar-table td, .calendar-table th {
+  text-align: center;
+  vertical-align: middle;
+  height: 90px;
+  width: 14.28%;
+  border-color: var(--pc-line) !important;
+}
+
+.calendar-table thead th {
+  background-color: var(--pc-olive);
+  color: var(--pc-parchment);
+  font-weight: 500;
+}
+
+.calendar-day {
+  border-radius: 0.4rem;
+  padding: 0.4rem;
+  height: 100%;
+}
+
+.calendar-day.available {
+  background-color: #e4ecd8;
+  border: 1px solid var(--pc-olive);
+}
+
+.calendar-day.unavailable {
+  background-color: #f3ded4;
+  border: 1px solid var(--pc-paprika);
+}
+
+.calendar-day.empty {
+  background-color: transparent;
+}
+
+/* ---------- Messaging ---------- */
+
+.chat-bubble {
+  max-width: 70%;
+  padding: 0.6rem 1rem;
+  border-radius: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.chat-bubble.mine {
+  background-color: var(--pc-paprika);
+  color: #fff;
+  margin-left: auto;
+  border-bottom-right-radius: 0.2rem;
+}
+
+.chat-bubble.theirs {
+  background-color: var(--pc-ivory);
+  border: 1px solid var(--pc-line);
+  margin-right: auto;
+  border-bottom-left-radius: 0.2rem;
+}
+
+/* ---------- Forms ---------- */
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--pc-paprika);
+  box-shadow: 0 0 0 0.2rem rgba(188, 74, 40, 0.15);
+}
+
+/* ---------- Footer ---------- */
+
+footer.pc-footer {
+  background-color: var(--pc-olive-dark);
+  color: #cabf9f;
+  padding: 2rem 0;
+  margin-top: 4rem;
+  border-top: 3px solid var(--pc-brass);
+}
+
+footer.pc-footer strong {
+  color: var(--pc-parchment);
+  font-family: 'Fraunces', Georgia, serif;
+}
